@@ -106,4 +106,10 @@ class TicketPricingTest {
     void finalPriceAtGroupSizeBoundaries(int groupSize, int expectedPrice) {
         assertEquals(expectedPrice, tp.finalPrice(30, false, groupSize));
     }
+
+    @Test
+    @DisplayName("finalPrice: хөнгөлөлтийг амралтын нэмэгдлийн дараа тооцно")
+    void groupDiscountFollowsWeekendSurcharge() {
+        assertEquals(10200, tp.finalPrice(30, true, 10));
+    }
 }

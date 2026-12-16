@@ -3,6 +3,7 @@ target/
 .idea/
 *.iml
 .vscode/
+.metals/
 .DS_Store
 *.docx
 starter.zip
