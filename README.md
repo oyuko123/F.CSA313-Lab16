@@ -64,12 +64,18 @@ PIT-ийн starter 74% нь кодын мөрөөр явсан ч буруу н�
 Заагийн болон яг дүнгийн assertion-ууд PIT-ийн 32 мутантыг бүгдийг нь алж, 100% mutation score хүргэсэн.
 Хосолсон weekend ба бүлгийн тест хөнгөлөлтийн дарааллыг баталсан бөгөөд ижил test-first, улаан-ногоон баримтжуулалтыг бодит өөрчлөлт бүрт ашиглана.
 
-## GitHub-д дуусгах шаардлагатай алхам
+## GitHub ажлын урсгалын нотолгоо
 
-Энэ ажлын сан одоогоор локал бөгөөд GitHub remote, Pull Request, branch protection тохируулаагүй. Тиймээс
-`results/direct-push-rejected.txt`, GitHub-ийн улаан→ногоон Checks түүх, merged PR, inline self-review сэтгэгдэл
-зэрэг алсын нотолгоог зохиомлоор нэмээгүй. GitHub public репо үүсгэж `main`-ийг хамгаалсны дараа эхний тестийн
-улаан commit (`91a43f9`)-ийг PR #1-д түрүүлж push хийнэ; улаан CI баталгаажсаны дараа `feature/spec-tests`-ийн
-засваруудыг push хийж ногоон болгоод merge хийнэ. Дараа нь `feature/mutation`-ийг PR #2 болгон нээж,
-`review-checklist.md`-ийн дагуу дор хаяж хоёр inline self-review сэтгэгдэл бичиж merge хийнэ. Шууд push
-татгалзсан жинхэнэ гаралтыг branch protection идэвхжсэний дараа `results/direct-push-rejected.txt`-д хадгална.
+Public remote: [oyuko123/F.CSA313-Lab16](https://github.com/oyuko123/F.CSA313-Lab16). `main` салбар нь pull request,
+`build` required check шаарддаг branch protection-той; шууд push-ийг бодитоор туршихад GH013 дүрмээр татгалзсан.
+Татгалзсан push-ийн гаралт [direct-push-rejected.txt](./results/direct-push-rejected.txt)-д хадгалагдсан.
+
+- [PR #1 — specification tests](https://github.com/oyuko123/F.CSA313-Lab16/pull/1) эхлээд 3 зориудын тестийн
+  уналттай байсан ([улаан CI](https://github.com/oyuko123/F.CSA313-Lab16/actions/runs/49806033865)).
+  Үйлдвэрлэлийн гурван засварын дараа [ногоон CI](https://github.com/oyuko123/F.CSA313-Lab16/actions/runs/49806417766)
+  амжилттай болж, PR merge commit-оор нэгтгэгдсэн. Насны зааг болон weekend surcharge дээр хоёр inline self-review
+  сэтгэгдэл үлдээсэн.
+- [PR #2 — mutation score and final lab evidence](https://github.com/oyuko123/F.CSA313-Lab16/pull/2) нь PIT-ийн
+  32/32 (100%) үр дүн, шууд push татгалзсан нотолгоо, эцсийн тайланг нэгтгэх өөрчлөлтүүдийг агуулна.
+
+Commit болон merge commit-уудыг Oyuko хэрэглэгчийн GitHub identity-аар үүсгэсэн; Copilot co-author нэмээгүй.
